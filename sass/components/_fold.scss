@@ -29,3 +29,43 @@ body.dark-mode details.fold > .fold-body {
 @media (max-width: 600px) {
   details.fold > .fold-body { padding-left: 0.6rem; }
 }
+
+// Epigram folds: a slow light-sweep across the closed summary, so the
+// epigrams read as "something here" on a phone, where there is no hover.
+// Pure CSS: the gradient is clipped to the glyphs (background-clip: text)
+// and slides across them. Text fill goes transparent but `color` stays,
+// so currentColor still carries the ink in light and dark mode.
+// Stops once the fold is open; static under reduced-motion.
+details.fold--epigram:not([open]) > summary {
+  opacity: 1;
+  background-image: linear-gradient(
+    100deg,
+    currentColor 0%,
+    currentColor 42%,
+    var(--epigram-glint, #b8860b) 50%,
+    currentColor 58%,
+    currentColor 100%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: epigram-shimmer 5s ease-in-out infinite;
+
+  // keep the (tap to expand) hint as plain, quiet ink
+  .hint-text { -webkit-text-fill-color: currentColor; }
+}
+
+body.dark-mode details.fold--epigram { --epigram-glint: #ffe9a8; }
+
+@keyframes epigram-shimmer {
+  0%   { background-position: 100% 0; }
+  45%  { background-position: 0% 0; }   // the sweep
+  100% { background-position: 0% 0; }   // rest
+}
+
+@media (prefers-reduced-motion: reduce) {
+  details.fold--epigram:not([open]) > summary { animation: none; }
+}
