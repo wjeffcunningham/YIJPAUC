@@ -911,19 +911,6 @@ body.dark-mode, #menu-list.dark-mode {
   border-radius: 5px;
 }
 
-/* Closing epigram: Euripides in light mode, Casino in dark mode */
-.closing-epigram--dark {
-  display: none;
-}
-
-body.dark-mode .closing-epigram--light {
-  display: none;
-}
-
-body.dark-mode .closing-epigram--dark {
-  display: block;
-}
-
 .datebook-note {
   background-color: #fff;
   background-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.05) 1px, transparent 1px);
@@ -2786,41 +2773,6 @@ body.dark-mode details.fold > .fold-body {
     padding-left: 0.6rem;
   }
 }
-details.fold--epigram:not([open]) > summary {
-  opacity: 1;
-  background-image: linear-gradient(100deg, currentColor 0%, currentColor 42%, var(--epigram-glint, #b8860b) 50%, currentColor 58%, currentColor 100%);
-  background-size: 250% 100%;
-  background-repeat: no-repeat;
-  background-position: 100% 0;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: epigram-shimmer 5s ease-in-out infinite;
-}
-details.fold--epigram:not([open]) > summary .hint-text {
-  -webkit-text-fill-color: currentColor;
-}
-
-body.dark-mode details.fold--epigram {
-  --epigram-glint: #ffe9a8;
-}
-
-@keyframes epigram-shimmer {
-  0% {
-    background-position: 100% 0;
-  }
-  45% {
-    background-position: 0% 0;
-  }
-  100% {
-    background-position: 0% 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  details.fold--epigram:not([open]) > summary {
-    animation: none;
-  }
-}
 #epigram-book-toggle {
   display: none;
 }
@@ -3047,6 +2999,19 @@ body:has(ch-toggle:checked) marginalia[data-type=ch] {
 
 body:has(x-toggle:checked) marginalia[data-type=x] {
   display: inline !important;
+}
+
+/* Closing epigram: Euripides in light mode, Casino in dark mode */
+.closing-epigram--dark {
+  display: none;
+}
+
+body.dark-mode .closing-epigram--light {
+  display: none;
+}
+
+body.dark-mode .closing-epigram--dark {
+  display: block;
 }
 
 /*# sourceMappingURL=sass.css.map */
