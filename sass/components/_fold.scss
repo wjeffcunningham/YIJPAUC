@@ -21,6 +21,11 @@ details.fold {
   }
 }
 
+// Dark mode: #ddd glares on black; match the #333 hairline used by .book-page.
+body.dark-mode details.fold > .fold-body {
+  border-left-color: #333;
+}
+
 @media (max-width: 600px) {
   details.fold > .fold-body { padding-left: 0.6rem; }
 }

@@ -2764,6 +2764,10 @@ details.fold > .fold-body {
   border-left: 1px solid var(--color-border, #ddd);
 }
 
+body.dark-mode details.fold > .fold-body {
+  border-left-color: #333;
+}
+
 @media (max-width: 600px) {
   details.fold > .fold-body {
     padding-left: 0.6rem;
